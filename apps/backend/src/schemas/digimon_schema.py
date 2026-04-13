@@ -5,3 +5,8 @@ class DigimonSchema(BaseModel):
     nome: str
     nivel: str
     tipo: str
+
+class DigimonCreateSchema(BaseModel):
+    nome: str
+    nivel: str
+    tipo: str

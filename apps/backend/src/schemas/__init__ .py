@@ -1,1 +1,0 @@
-from .digimon_schema import DigimonSchema

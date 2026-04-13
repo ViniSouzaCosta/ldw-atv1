@@ -20,9 +20,9 @@ def health_check():
               example: ok
             message:
               type: string
-              example: MergeSkills API is running
+              example: Digimon API is running
     """
     return jsonify({
         "status": "ok",
-        "message": "MergeSkills API is running"
+        "message": "Digimon API is running"
     })

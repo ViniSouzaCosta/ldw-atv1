@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: ldw-backend-db
+    restart: unless-stopped
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ldw_atv1
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/ldw_atv1
+    volumes:
+      - ./apps/backend:/app/apps/backend
+    working_dir: /app/apps/backend
+    command: >
+      sh -c "python src/wait_for_db.py && uv run python src/app.py"
+
+volumes:
+  db_data:
